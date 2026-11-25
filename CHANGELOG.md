@@ -5,6 +5,12 @@ All notable changes to doc-review-commands will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [ck 1.8.1] - 2026-11-25
+
+### Fixed
+
+- **sdd-project-init**: `create-project.sh` now escapes `|` in flag values. A `|` in `--purpose` or another value used to break the sed substitution, or inject sed flags.
+
 ## [ck 1.8.0] - 2026-11-25
 
 ### Added

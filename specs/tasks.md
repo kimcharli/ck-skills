@@ -62,6 +62,7 @@ ______________________________________________________________________
 - [x] **T21** — Add plugin architecture, testing loop, Definition of Done, and Conventional Commits rule to `AGENTS.md` `[deps: T20]`
 - [x] **T22** — Fix stale script path in `tests/create-project.bats` after the plugin consolidation `[deps: T04]`
 - [x] **T23** — Run `bats tests/` in CI on every push and PR `[deps: T22]`
+- [x] **T26** — Fix `create-project.sh` `sed_escape` to escape the `|` delimiter (a `|` in a flag value broke or injected into the sed command) `[deps: T22]`
 
 ### Phase 8: Tool-Neutral Install
 
@@ -95,6 +96,7 @@ ______________________________________________________________________
 - **T22** — Fix stale script path and work/ wipe in `tests/create-project.bats`
 - **T23** — Run BATS in CI (`.github/workflows/bats.yml`)
 - **T25** — Sync pre-commit hooks with 49415-neu; fix surfaced ruff findings
+- **T26** — Escape `|` in `create-project.sh` sed substitution
 
 ______________________________________________________________________
 

@@ -88,8 +88,8 @@ mkdir -p "$REPO_PATH/specs/features"
 echo -e "${BLUE}📁 Created directory structure${NC}"
 
 # ── Substitution helper ────────────────────────────────────────────────────────
-# Escape sed replacement special characters (& and \)
-sed_escape() { printf '%s\n' "$1" | sed 's/[&\\/]/\\&/g'; }
+# Escape sed replacement special characters (&, \ and the | delimiter)
+sed_escape() { printf '%s\n' "$1" | sed 's/[&\\|]/\\&/g'; }
 
 substitute() {
     local src="$1"

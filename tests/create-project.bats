@@ -57,6 +57,12 @@ run_create() {
     [[ "$output" == *"Unknown argument: --bogus"* ]]
 }
 
+@test "substitutes values containing sed metacharacters literally" {
+    run_create --purpose 'A|B & C/D \ E'
+    [ "$status" -eq 0 ]
+    grep -qF 'A|B & C/D \ E' "$WORK_DIR/my-tool/AGENTS.md"
+}
+
 @test "succeeds with all required arguments" {
     run_create
     [ "$status" -eq 0 ]
