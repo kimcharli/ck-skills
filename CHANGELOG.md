@@ -16,6 +16,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **skill-review**: finds the skills repo from the installed skill, reads `docs/skill-consumers.md` by remote URL, and reads open `skill-correction` issues when `gh` is available.
 - `docs/skill-consumers.md` lists repos by git remote URL instead of local paths.
 
+### Fixed
+
+- **network-topology-svg**: the `preview.py` command in step 4 had `<dir>` mangled into `<dir >` by mdformat; the arguments are quoted now.
+
 ## [ck 1.9.0] - 2026-12-11
 
 ### Changed

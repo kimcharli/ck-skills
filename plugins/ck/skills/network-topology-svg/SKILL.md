@@ -66,7 +66,7 @@ Write down a small table of x/y for every box and every port anchor first. Rules
 ## 4. Preview and fix
 
 ```sh
-python3 "$SKILL_DIR/scripts/preview.py" <dir >/topology.svg <dir >/_preview
+python3 "$SKILL_DIR/scripts/preview.py" "<dir>/topology.svg" "<dir>/_preview"
 ```
 
 The script validates the XML and renders square, overlapping tiles as PNGs (Quick Look
