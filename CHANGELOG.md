@@ -5,6 +5,12 @@ All notable changes to doc-review-commands will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [ck 1.9.0] - 2026-12-11
+
+### Changed
+
+- **skill-review**: reads the project repos from `docs/skill-consumers.md` instead of asking which folders to search, checks that each listed repo still has its binding tables, and reads corrections from the new `## Skill corrections` section of `docs/lessons-learned.md`.
+
 ## [ck 1.8.1] - 2026-11-25
 
 ### Fixed

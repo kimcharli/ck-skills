@@ -23,9 +23,10 @@ shows a gap. No evidence, no change.
 - **Since.** The date of the last entry in the skills repo's
   `docs/skill-reviews.md`. If the file is missing, create it at step 7 and ask
   for a start date (default: 90 days ago).
-- **Project repos.** Repos whose `AGENTS.md` has a `## Skill bindings`
-  section. Ask once which folders to search (default `~/Projects`), and write
-  the answer into the review entry so the next review reuses it.
+- **Project repos.** The repos listed in the skills repo's
+  `docs/skill-consumers.md`. If the file is missing, ask once which folders
+  to search for an `AGENTS.md` with a `## Skill bindings` section (default
+  `~/Projects`), and create the list at step 7.
 
 ## 2. Evidence (read only)
 
@@ -38,6 +39,8 @@ Collect per skill. Run read-only commands only.
 - Every file, script and skill that the body names exists.
 - Every `<key>` has a row in each repo's `### <skill>` bindings table, and
   every row is used by the skill.
+- Each listed repo still has the `### <skill>` tables the list names. A
+  mismatch is a `broken binding` finding.
 - Each command in a binding answers `--help`. Never run a command that writes
   to a device, a repo or a remote.
 
@@ -52,9 +55,11 @@ Collect per skill. Run read-only commands only.
 
 **Corrections**
 
-- `git log -p --since=<since> -- AGENTS.md` in each repo, the skills repo's
-  `docs/lessons-learned.md`, and notes in `specs/NEXT.md`: rules added after a
-  skill ran are corrections the skill missed.
+- `git log -p --since=<since> -- AGENTS.md` in each repo (binding rows and
+  "Notes" rows included), the lines dated after `<since>` in the skills
+  repo's `docs/lessons-learned.md` `## Skill corrections`, and notes in
+  `specs/NEXT.md`: rules added after a skill ran are corrections the skill
+  missed.
 - Ask the user one question: "What did you correct more than once?"
 
 **Triggers and size**
@@ -101,7 +106,8 @@ the user approved "all".
 
 ## 7. Record
 
-Append to the skills repo's `docs/skill-reviews.md`:
+Update `docs/skill-consumers.md` if a repo or a binding table was added or
+removed. Append to the skills repo's `docs/skill-reviews.md`:
 
 ```markdown
 ## <YYYY-MM-DD>

@@ -58,7 +58,7 @@ invalidate the cache.
 
 ```bash
 claude plugin marketplace update ck-skills
-claude plugin install <new-plugin>@ck-skills
+claude plugin install "<new-plugin>@ck-skills"
 ```
 
 ______________________________________________________________________
@@ -210,3 +210,15 @@ repeatedly drifted between formatter and linter expectations.
 - Do NOT force compact table style while mdformat-tables is enabled in pre-commit
 - Keep formatter and linter policies consistent to avoid repeated MD060 failures
 - This applies to all files: `docs/`, `plugins/`, `specs/`, root-level files
+
+______________________________________________________________________
+
+## Skill corrections
+
+One line per correction the owner made to a skill's output that applies to
+any repo. A fact true for one repo goes in that repo's `## Skill bindings`
+rows instead. `skill-review` reads the lines dated after its last run and
+changes a skill when the same correction shows up 2 or more times. Reviewed
+lines stay.
+
+Form: `- YYYY-MM-DD | <skill> | <repo> | <what was corrected> | <commit or file>`

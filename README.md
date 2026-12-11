@@ -178,6 +178,7 @@ ck-skills/
 │           └── python-repo-init/
 ├── docs/
 │   ├── lessons-learned.md            # Non-obvious findings and decisions
+│   ├── skill-consumers.md            # Repos that bind ck skills
 │   └── troubleshooting.md            # Install failures and fixes
 ├── README.md
 └── CHANGELOG.md
@@ -198,6 +199,7 @@ ______________________________________________________________________
 ## Docs
 
 - [Lessons Learned](docs/lessons-learned.md) — non-obvious findings, gotchas, decisions
+- [Skill consumers](docs/skill-consumers.md) — repos that bind ck skills, read by skill-review
 - [Troubleshooting](docs/troubleshooting.md) — install failures and fixes
 
 ______________________________________________________________________
