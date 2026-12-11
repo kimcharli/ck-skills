@@ -20,13 +20,19 @@ shows a gap. No evidence, no change.
 - **Skills.** Default: every entry in `~/.agents/skills/`. The user can name a
   subset. Resolve each with `realpath`; edit the file in the git repo that
   holds it. A skill outside git is "no history": review it, but say so.
-- **Since.** The date of the last entry in the skills repo's
+- **Skills repo.** `<skills repo>` below is the git checkout a skill came
+  from: `git -C "$SKILL_DIR" rev-parse --show-toplevel`, where `SKILL_DIR` is
+  the base directory announced when this skill loaded. Its upstream is
+  `git -C <skills repo> remote get-url origin`.
+- **Since.** The date of the last entry in `<skills repo>`
   `docs/skill-reviews.md`. If the file is missing, create it at step 7 and ask
   for a start date (default: 90 days ago).
-- **Project repos.** The repos listed in the skills repo's
-  `docs/skill-consumers.md`. If the file is missing, ask once which folders
-  to search for an `AGENTS.md` with a `## Skill bindings` section (default
-  `~/Projects`), and create the list at step 7.
+- **Project repos.** The repos listed by remote URL in `<skills repo>`
+  `docs/skill-consumers.md`. Map each URL to a local checkout by running
+  `git remote get-url origin` in the folders the user names (default
+  `~/Projects`); a URL with no checkout is "not searched". If the list is
+  missing, search those folders for an `AGENTS.md` with a `## Skill bindings`
+  section and create it at step 7.
 
 ## 2. Evidence (read only)
 
@@ -56,10 +62,13 @@ Collect per skill. Run read-only commands only.
 **Corrections**
 
 - `git log -p --since=<since> -- AGENTS.md` in each repo (binding rows and
-  "Notes" rows included), the lines dated after `<since>` in the skills
-  repo's `docs/lessons-learned.md` `## Skill corrections`, and notes in
+  "Notes" rows included), the lines dated after `<since>` in `<skills repo>`
+  `docs/lessons-learned.md` `## Skill corrections`, and notes in
   `specs/NEXT.md`: rules added after a skill ran are corrections the skill
   missed.
+- Open issues labelled `skill-correction` on the upstream, when `gh` is
+  available (`gh issue list --repo <upstream> --label skill-correction`).
+  Without `gh`, say so in the findings.
 - Ask the user one question: "What did you correct more than once?"
 
 **Triggers and size**
@@ -122,7 +131,8 @@ removed. Append to the skills repo's `docs/skill-reviews.md`:
 
 Follow the skills repo's own rules (version bump, `CHANGELOG.md`, README).
 Commit each repo separately, with explicit `git add` paths. Ask before each
-commit.
+commit. Then close each `skill-correction` issue the review applied or
+rejected, with a comment naming the commit or the reason.
 
 ## Do not
 

@@ -19,6 +19,8 @@ Keys: `<image list>`, `<image source>`, `<upgrade>`, `<options>`, `<run log>`,
 `<capture>`, `<audit>`, `<deploy-match check>`, `<record>`, `<inventory>`, `<pointer>`,
 `<owner>`, `<reference>`.
 
+**Corrections.** Before you finish, if the user corrected your output, record it. A fact for this repo only goes in its `### junos-image-upgrade` bindings, as a row or a "Notes" row. A lesson for any repo goes to `<skills repo>`, the git checkout this skill came from: `git -C "$SKILL_DIR" rev-parse --show-toplevel`, where `SKILL_DIR` is the base directory announced when this skill loaded. Add one line to its `docs/lessons-learned.md` `## Skill corrections` in the form shown there and commit it (a PR if you do not own its upstream). If `SKILL_DIR` is not a git checkout, open an issue labelled `skill-correction` on <https://github.com/kimcharli/ck-skills> instead.
+
 ## Steps
 
 ### 1. The image entry (one commit, before the run)

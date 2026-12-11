@@ -23,6 +23,8 @@ Read the repo's `AGENTS.md` section `## Skill bindings` → `### mop-note`. Each
 
 Keys: `<notes dir>` (default `data/mop/notes`), `<postmortem dir>` (default `data/audit`), `<findings dir>` (optional, e.g. `data/mop/findings`), `<configs dir>` (default `data/device-configs`), `<state dir>` (default `data/device-state`), `<evidence dir>` (default `data/evidence`), `<notes index>` (optional, e.g. `data/mop/README.md`), `<pointer>` (optional, e.g. `specs/NEXT.md`), `<change-class traps>` (optional).
 
+**Corrections.** Before you finish, if the user corrected your output, record it. A fact for this repo only goes in its `### mop-note` bindings, as a row or a "Notes" row. A lesson for any repo goes to `<skills repo>`, the git checkout this skill came from: `git -C "$SKILL_DIR" rev-parse --show-toplevel`, where `SKILL_DIR` is the base directory announced when this skill loaded. Add one line to its `docs/lessons-learned.md` `## Skill corrections` in the form shown there and commit it (a PR if you do not own its upstream). If `SKILL_DIR` is not a git checkout, open an issue labelled `skill-correction` on <https://github.com/kimcharli/ck-skills> instead.
+
 ## 1. Choose Location & Filename
 
 | Kind of document | Path | Companion set files |

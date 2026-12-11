@@ -5,6 +5,17 @@ All notable changes to doc-review-commands will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [ck 1.10.0] - 2026-12-11
+
+### Added
+
+- **Corrections step** in the ten skills that read `## Skill bindings` (`jtac-case-draft`, `junos-image-upgrade`, `lab-iteration`, `lab-test-plan`, `meeting-recap`, `mop-live-evidence`, `mop-note`, `mop-state-audit-rule`, `mop-window-closeout`, `rule-change`): when the user corrects the output, the agent records it in the repo's bindings (one repo) or in the skills repo the skill came from (any repo), with an issue labelled `skill-correction` as the fallback for installs that are not a git checkout.
+
+### Changed
+
+- **skill-review**: finds the skills repo from the installed skill, reads `docs/skill-consumers.md` by remote URL, and reads open `skill-correction` issues when `gh` is available.
+- `docs/skill-consumers.md` lists repos by git remote URL instead of local paths.
+
 ## [ck 1.9.0] - 2026-12-11
 
 ### Changed

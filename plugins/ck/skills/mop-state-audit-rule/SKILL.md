@@ -19,6 +19,8 @@ Read the repo's `AGENTS.md` section `## Skill bindings` → `### mop-state-audit
 
 Keys: `<decisions>`, `<decisions index>`, `<platform spec>`, `<rules spec>`, `<audit spec>`, `<state spec>`, `<config catalog>`, `<audit rules code>`, `<state tests>`, `<audit tests>`, `<rules model tests>`, `<checks>`, `<state collect>`, `<audit run>`, `<pointer>`.
 
+**Corrections.** Before you finish, if the user corrected your output, record it. A fact for this repo only goes in its `### mop-state-audit-rule` bindings, as a row or a "Notes" row. A lesson for any repo goes to `<skills repo>`, the git checkout this skill came from: `git -C "$SKILL_DIR" rev-parse --show-toplevel`, where `SKILL_DIR` is the base directory announced when this skill loaded. Add one line to its `docs/lessons-learned.md` `## Skill corrections` in the form shown there and commit it (a PR if you do not own its upstream). If `SKILL_DIR` is not a git checkout, open an issue labelled `skill-correction` on <https://github.com/kimcharli/ck-skills> instead.
+
 ## 1. Architectural Guardrails (Read Before Coding)
 
 1. **Platform gating (`<platform spec>`):**

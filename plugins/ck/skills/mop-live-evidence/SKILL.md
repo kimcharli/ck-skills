@@ -21,6 +21,8 @@ Read the repo's `AGENTS.md` section `## Skill bindings` → `### mop-live-eviden
 
 Keys: `<evidence dir>` (default `data/evidence`), `<ssh import>`, `<ssh session usage>`, `<runner>` (default `uv run python`), `<config collect>` (optional), `<configs dir>` (optional), `<pointer>` (optional, e.g. `specs/NEXT.md`).
 
+**Corrections.** Before you finish, if the user corrected your output, record it. A fact for this repo only goes in its `### mop-live-evidence` bindings, as a row or a "Notes" row. A lesson for any repo goes to `<skills repo>`, the git checkout this skill came from: `git -C "$SKILL_DIR" rev-parse --show-toplevel`, where `SKILL_DIR` is the base directory announced when this skill loaded. Add one line to its `docs/lessons-learned.md` `## Skill corrections` in the form shown there and commit it (a PR if you do not own its upstream). If `SKILL_DIR` is not a git checkout, open an issue labelled `skill-correction` on <https://github.com/kimcharli/ck-skills> instead.
+
 ## 1. Safety & Scope Guardrails
 
 1. **Read-only only:** Every command in `commands(device)` must be read-only (`show ...`, bounded `ping ...`, or bounded `traceroute ...`). **Never** send `configure`, `load`, `commit`, `clear`, `request`, or `file delete` (or vendor equivalents).

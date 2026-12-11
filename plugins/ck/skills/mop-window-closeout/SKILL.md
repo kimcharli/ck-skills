@@ -21,6 +21,8 @@ Read the repo's `AGENTS.md` section `## Skill bindings` → `### mop-window-clos
 
 Keys: `<config collect>`, `<state collect>`, `<configs dir>`, `<window types>`, `<rules file>`, `<mop check>`, `<findings dir>`, `<evidence dir>`, `<notes dir>`, `<pointer>`, `<remote tmp>` (optional, default `/var/tmp`).
 
+**Corrections.** Before you finish, if the user corrected your output, record it. A fact for this repo only goes in its `### mop-window-closeout` bindings, as a row or a "Notes" row. A lesson for any repo goes to `<skills repo>`, the git checkout this skill came from: `git -C "$SKILL_DIR" rev-parse --show-toplevel`, where `SKILL_DIR` is the base directory announced when this skill loaded. Add one line to its `docs/lessons-learned.md` `## Skill corrections` in the form shown there and commit it (a PR if you do not own its upstream). If `SKILL_DIR` is not a git checkout, open an issue labelled `skill-correction` on <https://github.com/kimcharli/ck-skills> instead.
+
 ## 1. Collect Fresh Configurations & Runtime State
 
 Always pull the post-window configuration archive first so commit logs and `.conf` files reflect what actually landed on the routers:
