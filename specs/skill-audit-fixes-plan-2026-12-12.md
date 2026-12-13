@@ -125,8 +125,9 @@ folder under `$BATS_TEST_TMPDIR`:
 
 1. `bash "$SCRIPT" help` exits 0.
 1. `bash "$SCRIPT" all` exits 0, `git status --porcelain` is empty after it,
-   `$HOME/.cache` does not exist, and the output does not send `AGENTS.md` to
-   `docs/`.
+   and `$HOME/.cache` does not exist.
+1. `bash "$SCRIPT" all` keeps `AGENTS.md` at the root (its own test: four
+   tests, not three as first planned).
 1. `bash "$SCRIPT" lint` with a `PATH` that has no `markdownlint` and a stub
    `npm` that writes a marker file: exit is not 0 and the marker file does not
    exist.
@@ -207,6 +208,7 @@ executable code and need an entry in `specs/tasks.md` first.
 | U5 | `AGENTS.md` lists 9 of the 23 ck skills; `llm-wiki/SKILL.md` does not point to its `commands/*.md` | `AGENTS.md` "Project Structure", `plugins/llm-wiki/SKILL.md` | Update both |
 | U6 | A `"` in `--name` or `--description` breaks `pyproject.toml`; `--package` accepts `../` | `python-repo-init/scripts/generate.py` lines 56 to 70 and 101 | Escape for TOML; check `--package` as an identifier (*task*) |
 | U7 | All 5 shell scripts use `set -e` only | `analyzer.sh` (done in item 2), `lint-fix.sh`, `create-project.sh`, `install.sh`, `uninstall.sh` | `set -euo pipefail` when each script is next edited |
+| U8 | Found when item 2 ran: `validate-links` resolves a link from the working directory, not from the file that holds it, and counts anchors as broken (86 "broken" links in this repo) | `doc-review-commands/tools/analyzer.sh` `validate_links` | Resolve from the folder of the linking file; skip `#` and `mailto:` links (*task*) |
 
 ## Commit sequence
 
@@ -225,7 +227,7 @@ No commit holds a `description` frontmatter change. Each commit uses explicit
 
 ## Verification
 
-- `bats tests/` passes, with the three new tests, under `/bin/bash` 3.2 here
+- `bats tests/` passes, with the four new tests, under `/bin/bash` 3.2 here
   and in CI (`.github/workflows/bats.yml` runs `bats tests/`).
 - From this repo's root, `bash plugins/ck/skills/doc-review-commands/tools/analyzer.sh all`
   exits 0, and `git --no-optional-locks status --short` shows no file that it

@@ -3,11 +3,11 @@
 # Used by /ck:doc-review command
 # Purpose: Extract documentation analysis logic for reusability and testability
 
-set -e  # Exit on error
+set -euo pipefail
 
 # Load configuration
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CONFIG_FILE="$SCRIPT_DIR/../commands/ck/doc-categories.json"
+CONFIG_FILE="$SCRIPT_DIR/../config/categories.json"
 
 # Colors for output
 RED='\033[0;31m'
@@ -16,96 +16,9 @@ YELLOW='\033[1;33m'
 BLUE='\033[0;34m'
 NC='\033[0m' # No Color
 
-# Cache configuration
-CACHE_DIR="${HOME}/.cache/doc-review"
-CACHE_LIFETIME_ANALYSIS=3600      # 1 hour
-CACHE_LIFETIME_LINKS=14400         # 4 hours
-CACHE_LIFETIME_METRICS=86400       # 24 hours
-
-# ============================================================================
-# Function: init_cache
-# Purpose: Initialize cache directory
-# ============================================================================
-init_cache() {
-    mkdir -p "$CACHE_DIR" 2>/dev/null || true
-}
-
-# ============================================================================
-# Function: get_cache_file
-# Purpose: Get cache file path for a given cache key
-# ============================================================================
-get_cache_file() {
-    local cache_key="$1"
-    echo "$CACHE_DIR/$cache_key.cache"
-}
-
-# ============================================================================
-# Function: is_cache_valid
-# Purpose: Check if cache exists and is still valid (not expired)
-# ============================================================================
-is_cache_valid() {
-    local cache_key="$1"
-    local lifetime="${2:-3600}"  # Default to 1 hour
-    local cache_file=$(get_cache_file "$cache_key")
-
-    if [ ! -f "$cache_file" ]; then
-        return 1  # Cache doesn't exist
-    fi
-
-    local file_age=$(($(date +%s) - $(stat -f%m "$cache_file" 2>/dev/null || stat -c%Y "$cache_file" 2>/dev/null || echo 0)))
-    if [ "$file_age" -lt "$lifetime" ]; then
-        return 0  # Cache is valid
-    else
-        return 1  # Cache is expired
-    fi
-}
-
-# ============================================================================
-# Function: read_cache
-# Purpose: Read and output cache content if valid
-# ============================================================================
-read_cache() {
-    local cache_key="$1"
-    local lifetime="${2:-3600}"
-
-    if is_cache_valid "$cache_key" "$lifetime"; then
-        cat "$(get_cache_file "$cache_key")"
-        return 0
-    fi
-    return 1
-}
-
-# ============================================================================
-# Function: write_cache
-# Purpose: Write content to cache file
-# ============================================================================
-write_cache() {
-    local cache_key="$1"
-    local cache_file=$(get_cache_file "$cache_key")
-
-    cat > "$cache_file" 2>/dev/null || true
-}
-
-# ============================================================================
-# Function: clear_cache
-# Purpose: Clear cache for a specific key or all caches
-# ============================================================================
-clear_cache() {
-    local cache_key="${1:-all}"
-
-    if [ "$cache_key" = "all" ]; then
-        rm -rf "$CACHE_DIR" 2>/dev/null || true
-        mkdir -p "$CACHE_DIR" 2>/dev/null || true
-        echo -e "${GREEN}✅ Cache cleared${NC}"
-    else
-        rm -f "$(get_cache_file "$cache_key")" 2>/dev/null || true
-        echo -e "${GREEN}✅ Cache cleared for: $cache_key${NC}"
-    fi
-}
-
 # ============================================================================
 # Function: check_and_install_linting_tools
-# Purpose: Check if markdownlint and prettier are installed, install if needed
+# Purpose: Check that markdownlint and prettier are installed (never installs)
 # ============================================================================
 check_and_install_linting_tools() {
     echo "=== 🔧 Linting Tools Setup ==="
@@ -131,13 +44,9 @@ check_and_install_linting_tools() {
 
     if [ "$need_install" = true ]; then
         echo ""
-        echo -e "${BLUE}📦 Installing missing tools...${NC}"
-        npm install -g markdownlint-cli prettier 2>/dev/null || {
-            echo -e "${RED}❌ Failed to install tools. Please install manually:${NC}"
-            echo "   npm install -g markdownlint-cli prettier"
-            return 1
-        }
-        echo -e "${GREEN}✅ Tools installed successfully${NC}"
+        echo -e "${RED}❌ Missing tools. Install them, then run this again:${NC}" >&2
+        echo "   npm install -g markdownlint-cli prettier" >&2
+        return 1
     fi
 
     echo ""
@@ -313,7 +222,7 @@ categorize_files() {
     fi
 
     # Get essential files list from config (simplified - just hardcode for now)
-    local essential_files=("README.md" "CLAUDE.md" "GEMINI.md" "CHANGELOG.md" "CONTRIBUTING.md" "LICENSE.md")
+    local essential_files=("README.md" "AGENTS.md" "CLAUDE.md" "GEMINI.md" "CHANGELOG.md" "CONTRIBUTING.md" "LICENSE.md")
 
     for file in *.md; do
         [ ! -f "$file" ] && continue
@@ -438,8 +347,10 @@ validate_links() {
     local broken_list=""
 
     # Find all markdown links [text](path)
+    # The regex is in a variable: bash 3.2 (macOS) cannot parse it inline.
+    local link_re='\]\(([^)]+)\)'
     while IFS= read -r line; do
-        if [[ "$line" =~ \]\(([^)]+)\) ]]; then
+        if [[ "$line" =~ $link_re ]]; then
             local url="${BASH_REMATCH[1]}"
             total_links=$((total_links + 1))
 
@@ -518,23 +429,16 @@ validate_versions() {
     echo "=== 📌 Version Consistency Check ==="
     echo ""
 
-    local version_count=0
-    declare -A versions
-
-    # Find all version patterns
-    while IFS= read -r version; do
-        if [ -n "$version" ]; then
-            version_count=$((version_count + 1))
-            versions["$version"]=$((${versions["$version"]:-0} + 1))
-        fi
-    done < <(grep -h "v[0-9]\+\.[0-9]\+\.[0-9]\+" $(find . -name "*.md" 2>/dev/null) 2>/dev/null | grep -oh "v[0-9]\+\.[0-9]\+\.[0-9]\+" | sort -u)
+    # Unique version strings (no associative array: bash 3.2 has none)
+    local versions=$(find . -name "*.md" -exec grep -ohE "v[0-9]+\.[0-9]+\.[0-9]+" {} + 2>/dev/null | sort -u)
+    local version_count=$(printf '%s' "$versions" | grep -c .)
 
     echo "📊 Found Versions:"
-    for version in "${!versions[@]}"; do
-        echo "   - $version (${versions[$version]} occurrences)"
-    done
+    if [ "$version_count" -gt 0 ]; then
+        echo "$versions" | sed 's/^/   - /'
+    fi
 
-    if [ ${#versions[@]} -gt 1 ]; then
+    if [ "$version_count" -gt 1 ]; then
         echo ""
         echo -e "${YELLOW}⚠️  Multiple versions found - consider standardizing${NC}"
     else
@@ -584,9 +488,6 @@ generate_metrics() {
 # Main execution
 # ============================================================================
 main() {
-    # Initialize cache directory
-    init_cache
-
     local command=${1:-help}
 
     case "$command" in
@@ -594,20 +495,10 @@ main() {
             check_and_install_linting_tools && run_markdown_linting
             ;;
         principles)
-            # Try cache first
-            if read_cache "principles" "$CACHE_LIFETIME_ANALYSIS"; then
-                echo -e "${YELLOW}(from cache)${NC}"
-            else
-                analyze_principles | tee >(write_cache "principles")
-            fi
+            analyze_principles
             ;;
         structure)
-            # Try cache first
-            if read_cache "structure" "$CACHE_LIFETIME_ANALYSIS"; then
-                echo -e "${YELLOW}(from cache)${NC}"
-            else
-                analyze_structure | tee >(write_cache "structure")
-            fi
+            analyze_structure
             ;;
         categorize)
             categorize_files
@@ -627,51 +518,22 @@ main() {
             validate_versions
             ;;
         impact)
-            # Try cache first (shorter TTL since code changes)
-            if read_cache "impact" 1800; then
-                echo -e "${YELLOW}(from cache)${NC}"
-            else
-                analyze_impact | tee >(write_cache "impact")
-            fi
+            analyze_impact
             ;;
         metrics)
-            # Try cache first
-            if read_cache "metrics" "$CACHE_LIFETIME_METRICS"; then
-                echo -e "${YELLOW}(from cache)${NC}"
-            else
-                generate_metrics | tee >(write_cache "metrics")
-            fi
+            generate_metrics
             ;;
         all)
-            check_and_install_linting_tools
+            # Read-only: lint changes files, so it is not part of all.
+            analyze_principles
             echo ""
-            run_markdown_linting
-            echo ""
-            if read_cache "principles" "$CACHE_LIFETIME_ANALYSIS"; then
-                echo -e "${YELLOW}(from cache)${NC}"
-            else
-                analyze_principles | tee >(write_cache "principles")
-            fi
-            echo ""
-            if read_cache "structure" "$CACHE_LIFETIME_ANALYSIS"; then
-                echo -e "${YELLOW}(from cache)${NC}"
-            else
-                analyze_structure | tee >(write_cache "structure")
-            fi
+            analyze_structure
             echo ""
             categorize_files
             echo ""
-            if read_cache "impact" 1800; then
-                echo -e "${YELLOW}(from cache)${NC}"
-            else
-                analyze_impact | tee >(write_cache "impact")
-            fi
+            analyze_impact
             echo ""
-            if read_cache "metrics" "$CACHE_LIFETIME_METRICS"; then
-                echo -e "${YELLOW}(from cache)${NC}"
-            else
-                generate_metrics | tee >(write_cache "metrics")
-            fi
+            generate_metrics
             echo ""
             validate_links
             echo ""
@@ -679,57 +541,29 @@ main() {
             echo ""
             validate_versions
             ;;
-        cache)
-            echo "=== 📦 Cache Status ==="
-            echo "Cache directory: $CACHE_DIR"
-            echo "Cache contents:"
-            if [ -d "$CACHE_DIR" ]; then
-                ls -lh "$CACHE_DIR" 2>/dev/null | tail -n +2 | while read line; do
-                    echo "  $line"
-                done
-                echo ""
-                echo "Cache sizes:"
-                du -sh "$CACHE_DIR" 2>/dev/null | sed 's/^/  /'
-            else
-                echo "  (no cache directory yet)"
-            fi
-            echo ""
-            ;;
-        clear-cache|clear)
-            local cache_key="${2:-all}"
-            clear_cache "$cache_key"
-            ;;
         help|--help|-h)
             echo "Documentation Analyzer Tool"
             echo ""
             echo "Usage: $0 <command> [options]"
             echo ""
             echo "Commands:"
-            echo "  lint              - Check/install linting tools and auto-fix markdown"
-            echo "  principles        - Extract project documentation principles (cached)"
-            echo "  structure         - Analyze documentation structure (cached)"
+            echo "  lint              - Auto-fix markdown with markdownlint and prettier (changes files)"
+            echo "  principles        - Extract project documentation principles"
+            echo "  structure         - Analyze documentation structure"
             echo "  categorize        - Categorize files by content type"
-            echo "  impact            - Analyze change impact from git history (cached)"
-            echo "  metrics           - Generate documentation metrics (cached)"
+            echo "  impact            - Analyze change impact from git history"
+            echo "  metrics           - Generate documentation metrics"
             echo "  validate          - Run all validation checks (link, reference, version)"
             echo "  validate-links    - Check all markdown links point to existing files"
             echo "  validate-references - Check file:line references are valid"
             echo "  validate-versions - Check version consistency across docs"
-            echo "  all               - Run all analyses including linting (uses cache)"
-            echo "  cache             - Show cache status"
-            echo "  clear-cache       - Clear all caches (or 'clear-cache <key>' for specific)"
+            echo "  all               - Run all analyses (read-only; does not run lint)"
             echo "  help              - Show this help message"
-            echo ""
-            echo "Caching:"
-            echo "  - Analysis results cached for 1 hour"
-            echo "  - Impact analysis cached for 30 minutes"
-            echo "  - Metrics cached for 24 hours"
-            echo "  - Cache location: $CACHE_DIR"
             echo ""
             ;;
         *)
-            echo -e "${RED}Unknown command: $command${NC}"
-            echo "Run '$0 help' for usage information"
+            echo -e "${RED}Unknown command: $command${NC}" >&2
+            echo "Run '$0 help' for usage information" >&2
             exit 1
             ;;
     esac

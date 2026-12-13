@@ -17,7 +17,7 @@ allowed-tools: Bash(find:*), Bash(grep:*), Bash(git:*), Bash(npm:*), Read(*), Gr
 linting tools, then performs validation checks for links, consistency, and
 completeness.
 
----
+______________________________________________________________________
 
 ## Linting & Auto-Fix Phase
 
@@ -33,7 +33,7 @@ which prettier || npm list -g prettier || echo "prettier not found"
 
 ### Step 2: Install Tools if Missing
 
-If tools are not available:
+If tools are not available, tell the user this command and ask before you run it. It installs global packages:
 
 ```bash
 npm install -g markdownlint-cli prettier

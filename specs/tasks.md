@@ -70,7 +70,7 @@ ______________________________________________________________________
 
 ### Phase 9: Skill Audit Fixes
 
-- [ ] **T27** — `doc-review-commands` `analyzer.sh`: `all` changes no file, no `npm install -g`, no cache shared between repos, runs on bash 3.2; add `tests/analyzer.bats` (`specs/skill-audit-fixes-plan-2026-12-12.md` item 2) `[deps: T23]`
+- [x] **T27** — `doc-review-commands` `analyzer.sh`: `all` changes no file, no `npm install -g`, no cache shared between repos, runs on bash 3.2; add `tests/analyzer.bats` (`specs/skill-audit-fixes-plan-2026-12-12.md` item 2) `[deps: T23]`
 
 ______________________________________________________________________
 
@@ -101,6 +101,7 @@ ______________________________________________________________________
 - **T23** — Run BATS in CI (`.github/workflows/bats.yml`)
 - **T25** — Sync pre-commit hooks with 49415-neu; fix surfaced ruff findings
 - **T26** — Escape `|` in `create-project.sh` sed substitution
+- **T27** — `analyzer.sh`: read-only `all`, no global install, no shared cache, runs on bash 3.2; `tests/analyzer.bats`
 
 ______________________________________________________________________
 

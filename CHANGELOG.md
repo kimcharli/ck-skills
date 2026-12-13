@@ -11,6 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Corrections step** in the eleven skills that have it (`config-layers`, `jtac-case-draft`, `junos-image-upgrade`, `lab-iteration`, `lab-test-plan`, `meeting-recap`, `mop-live-evidence`, `mop-note`, `mop-state-audit-rule`, `mop-window-closeout`, `rule-change`): the agent shows the user the exact text and where it goes, and waits for an OK, before it commits a correction to the skills repo or opens an issue. The text holds no hostname, address, person, customer, config line or secret. With no known skill directory the agent no longer runs `git -C ""`, which answered for the repo in use.
 
+### Fixed
+
+- **doc-review-commands**: `tools/analyzer.sh` did not start on macOS (bash 3.2 syntax error, then a bash 4 only array), and `structure` and `categorize` stopped on a config path that did not exist. It runs now, and it keeps a root `AGENTS.md` at the root instead of proposing `docs/`. New `tests/analyzer.bats`.
+- **doc-review-commands**: `analyzer.sh all` changes no files, as `SKILL.md` says. It ran `markdownlint --fix` and `prettier --write` on the whole repo before. `lint` is the one subcommand that rewrites files.
+
+### Removed
+
+- **doc-review-commands**: `analyzer.sh` does not run `npm install -g` any more. `lint` prints the install command and stops when a tool is missing, and the QA workflow asks before an install.
+- **doc-review-commands**: the `analyzer.sh` result cache in `~/.cache/doc-review` and its `cache` and `clear-cache` subcommands. The cache was not keyed by repo, so one repo's result showed in another.
+
 ## [ck 1.11.0] - 2026-12-12
 
 ### Added

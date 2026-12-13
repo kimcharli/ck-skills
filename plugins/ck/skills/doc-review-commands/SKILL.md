@@ -38,7 +38,7 @@ The workflow files were written for an older `~/.claude/commands/ck/doc-review/`
 bash "$SKILL_DIR/tools/analyzer.sh" all
 ```
 
-Run it from the target repo's root. It reads only; it changes no files.
+Run it from the target repo's root. It reads only; it changes no files. The `lint` subcommand is the exception: it rewrites Markdown files, so run it only when the user asks.
 
 ## Rules
 
