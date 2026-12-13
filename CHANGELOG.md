@@ -5,6 +5,12 @@ All notable changes to doc-review-commands will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [ck 1.12.0] - 2026-12-12
+
+### Security
+
+- **Corrections step** in the eleven skills that have it (`config-layers`, `jtac-case-draft`, `junos-image-upgrade`, `lab-iteration`, `lab-test-plan`, `meeting-recap`, `mop-live-evidence`, `mop-note`, `mop-state-audit-rule`, `mop-window-closeout`, `rule-change`): the agent shows the user the exact text and where it goes, and waits for an OK, before it commits a correction to the skills repo or opens an issue. The text holds no hostname, address, person, customer, config line or secret. With no known skill directory the agent no longer runs `git -C ""`, which answered for the repo in use.
+
 ## [ck 1.11.0] - 2026-12-12
 
 ### Added

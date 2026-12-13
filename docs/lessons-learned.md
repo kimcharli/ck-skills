@@ -219,7 +219,10 @@ One line per correction the user made to a skill's output that applies to
 any repo. A fact true for one repo goes in that repo's `## Skill bindings`
 rows instead. Add the line in a commit (a PR if you do not own this repo).
 An install that is not a git checkout opens an issue labelled
-`skill-correction` on this repo instead. `skill-review` reads the lines dated
+`skill-correction` on this repo instead. Before you commit the line or open
+the issue, show the user the exact text and where it goes, and wait for an
+OK. Do not put a hostname, an address, a person, a customer, a config line or
+a secret in it. `skill-review` reads the lines dated
 after its last run and the open issues, and changes a skill when the same
 correction shows up 2 or more times. Reviewed lines stay.
 
