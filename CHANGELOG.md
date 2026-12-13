@@ -5,6 +5,16 @@ All notable changes to doc-review-commands will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [python-repo-init 1.2.1] - 2026-12-12
+
+### Security
+
+- The skill pre-approves only its own generator (`allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/generate.py" *)`). It pre-approved every `python3` command before, so any Python code could run with no permission prompt in the turn that invoked the skill. The `/python-repo-init` command no longer carries a `Bash` grant of its own.
+
+### Fixed
+
+- The plugin `description` in `plugin.json` is the same as in `marketplace.json` again.
+
 ## [ck 1.12.0] - 2026-12-12
 
 ### Security

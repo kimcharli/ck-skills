@@ -7,7 +7,7 @@ description: >
   staged data/ layout). Use when the user says "init a python repo", "new
   python project with the workflow", "scaffold a python repo like this one",
   or invokes /python-repo-init.
-allowed-tools: Bash(python3 *) Read(~/.claude/plugins/**) Read(~/.agents/skills/**)
+allowed-tools: Bash(python3 "${CLAUDE_SKILL_DIR}/scripts/generate.py" *) Read(~/.claude/plugins/**) Read(~/.agents/skills/**)
 ---
 
 # Python Repo Init
@@ -58,15 +58,16 @@ Into `<target-dir>`:
 1. The generator is `scripts/generate.py`, inside this skill's own directory
    (with templates in `templates/`). **You already know that directory** — it
    was announced when this skill loaded, in the line
-   `Base directory for this skill: <path>`. Use that path as `<skill-dir>`
-   below. **Never run find/ls/glob to locate this skill or its files, and do
+   `Base directory for this skill: <path>`. If the command below still shows
+   a `${...}` placeholder, write that path in its place. **Never run
+   find/ls/glob to locate this skill or its files, and do
    not Read the generator source or templates** — this document plus the
    generator's own output tell you everything, and every needless search or
    Read costs the user a permission prompt. The generator works from
    **any cwd** — no `cd` needed:
 
    ```
-   python3 <skill-dir>/scripts/generate.py <target-dir> \
+   python3 "${CLAUDE_SKILL_DIR}/scripts/generate.py" <target-dir> \
        [--name NAME] [--package PKG] [--author AUTHOR] \
        [--description DESC] [--python VERSION] [--force]
    ```
@@ -82,13 +83,13 @@ Into `<target-dir>`:
    - `--force` — allow writing into a non-empty directory (pre-existing files
      that get overwritten are listed in the output).
 
-2. Placeholders (`__PROJECT_NAME__`, `__PKG_NAME__`, `__AUTHOR__`, `__DATE__`,
+1. Placeholders (`__PROJECT_NAME__`, `__PKG_NAME__`, `__AUTHOR__`, `__DATE__`,
    `__DESCRIPTION__`, `__PYTHON_VERSION__`) are substituted; the
    `src/__PKG_NAME__/` directory is renamed to the chosen package. `${{ ... }}`
    GitHub Actions expressions are left untouched (placeholders use `__NAME__`,
    not `{{ }}`).
 
-3. The generator **lays files down only**. Report the printed next steps to the
+1. The generator **lays files down only**. Report the printed next steps to the
    user (they run them, or you run them only if the user asks):
 
    ```
