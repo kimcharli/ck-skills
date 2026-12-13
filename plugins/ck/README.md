@@ -31,6 +31,7 @@ ______________________________________________________________________
 | **ste-procedure** | Write MOPs, runbooks, and change procedures in Simplified Technical English style | "write a MOP" / "write a runbook" |
 | **agents-md** | Audit, split, and wire up global (`~/.agents/AGENTS.md`) and repo `AGENTS.md` files | "audit AGENTS.md" / "check global agents setup" |
 | **lab-iteration** | Roll a rendered change out to a lab, run a numbered test iteration, record the result | "run an iteration" / "push to the lab" |
+| **config-layers** | Run device config as layers (base, intent, overlay, temporary); each push replaces the whole config | "capture the base" / "why did the push remove X" |
 | **rule-change** | Owner ruling to decision record, rule-catalogue entry and implementation in three commits | "make it a rule" |
 | **lab-test-plan** | Write, run and close a lab experiment plan before any test that changes device state | "plan a test" / "is it viable" |
 | **junos-image-upgrade** | Upgrade or downgrade Junos on lab devices and record the release steps | "upgrade the leaves to <release>" |
@@ -67,6 +68,7 @@ ck/
     ├── ste-procedure/
     ├── agents-md/
     ├── lab-iteration/
+    ├── config-layers/
     ├── rule-change/
     ├── lab-test-plan/
     ├── junos-image-upgrade/

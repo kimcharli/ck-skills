@@ -22,6 +22,7 @@ ______________________________________________________________________
 | **ck** | ste-procedure | Write MOPs, runbooks, and change procedures in Simplified Technical English style | "write a MOP" / "write a runbook" |
 | **ck** | agents-md | Audit, split, and wire up global (`~/.agents/AGENTS.md`) and repo `AGENTS.md` files | "audit AGENTS.md" / "check global agents setup" |
 | **ck** | lab-iteration | Roll a rendered change out to a lab, run a numbered test iteration, record the result | "run an iteration" / "push to the lab" |
+| **ck** | config-layers | Run device config as layers (base, intent, overlay, temporary); each push replaces the whole config | "capture the base" / "why did the push remove X" |
 | **ck** | rule-change | Owner ruling to decision record, rule-catalogue entry and implementation in three commits | "make it a rule" |
 | **ck** | lab-test-plan | Write, run and close a lab experiment plan before any test that changes device state | "plan a test" / "is it viable" |
 | **ck** | junos-image-upgrade | Upgrade or downgrade Junos on lab devices and record the release steps | "upgrade the leaves to <release>" |
@@ -105,7 +106,7 @@ cd ck-skills
 #            lab-iteration, rule-change, lab-test-plan, junos-image-upgrade,
 #            meeting-recap, jtac-case-draft, skill-review, mop-live-evidence,
 #            mop-note, mop-state-audit-rule, mop-window-closeout,
-#            network-topology-svg, securecrt-session):
+#            network-topology-svg, securecrt-session, config-layers):
 cp -r plugins/ck/skills/<name> ~/.claude/skills/<name>
 # python-repo-init:
 cp -r plugins/python-repo-init/skills/python-repo-init ~/.claude/skills/python-repo-init

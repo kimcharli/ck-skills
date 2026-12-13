@@ -9,5 +9,5 @@ not own this repo).
 
 | Repo | Skills bound |
 | -- | -- |
-| `https://github.com/chang-hyun-kim_hpeprod/52648-space-x` | `lab-iteration`, `rule-change`, `lab-test-plan`, `junos-image-upgrade`, `meeting-recap`, `jtac-case-draft` |
+| `https://github.com/chang-hyun-kim_hpeprod/52648-space-x` | `lab-iteration`, `rule-change`, `lab-test-plan`, `junos-image-upgrade`, `meeting-recap`, `jtac-case-draft`, `config-layers` |
 | `https://github.com/chang-hyun-kim_hpeprod/49415-neu` | `mop-live-evidence`, `mop-note`, `mop-state-audit-rule`, `mop-window-closeout` |

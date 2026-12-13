@@ -5,6 +5,16 @@ All notable changes to doc-review-commands will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [ck 1.11.0] - 2026-12-12
+
+### Added
+
+- **config-layers**: run device configuration as layers (a captured base, rendered intent, rule-built overlays, self-reverting temporary changes) where every push replaces the whole config in one commit. Procedures to adopt the model, onboard a device, push, make a temporary change, change the base and upgrade; the secrets policy is a required binding with no default. Proven on 52648-space-x quincy-lab (Junos, decision 0077).
+
+### Changed
+
+- **lab-iteration**: the push step covers a push that replaces the whole config, not only a merge-type push.
+
 ## [ck 1.10.0] - 2026-12-11
 
 ### Added
