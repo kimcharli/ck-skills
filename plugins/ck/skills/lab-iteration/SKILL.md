@@ -41,9 +41,11 @@ Keys: `<site intent>`, `<secrets>`, `<render>`, `<push>`, `<test setup>`, `<test
 
 ### 2. Make the change
 
-- Rendered change: `<push>`. Read the push notes in the bindings. A merge-type push
-  never removes a line: a removal is one hand `delete` in a confirmed-commit window.
-  Check it, then confirm, and write the line and the time in the change table (step 4).
+- Rendered change: `<push>`. Read the push notes in the bindings. A push that
+  replaces the whole config (`config-layers` skill) takes removals out by itself, and
+  also every hand line. A merge-type push never removes a line: a removal is one hand
+  `delete` in a confirmed-commit window. Check it, then confirm, and write the line
+  and the time in the change table (step 4).
 - Temporary experiment (not rendered config): always use a commit that rolls itself
   back (Junos `commit confirmed`). At the end the site is **left as rendered**, and
   `<deploy-match check>` in the next iteration shows it.
