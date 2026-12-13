@@ -248,3 +248,43 @@ No commit holds a `description` frontmatter change. Each commit uses explicit
   prompt, and `python3 -c 'print(1)'` in the same turn does prompt. If not,
   apply the fallback of D4 and say so in the CHANGELOG.
 - After a push: `claude plugin marketplace update ck-skills` (ckim).
+
+## Result (2026-12-12)
+
+Items 1 to 5 are done in four commits after the plan commit `04955f6`:
+`f2e61d3` (item 1, ck 1.12.0), `c636d41` (item 2, T27), `d4e0f4a` (item 4),
+`c08d897` (item 3, python-repo-init 1.2.1). Nothing is pushed.
+
+Verification, as run on macOS with `/bin/bash` 3.2.57:
+
+- `bats tests/`: 49 of 49 pass, 4 of them new in `tests/analyzer.bats`.
+- `analyzer.sh all` from this repo's root: exit 0, 8 of 8 sections print, no
+  file changed, and `~/.cache/doc-review` was not made.
+- The `grep` checks of Verification pass: 11 of 11 skills have the "wait for
+  an OK" sentence and no other skill has it, `npm install` is printed text
+  only, no `cache` is left in `analyzer.sh`, `--help` is only in the "do not
+  run" sentence, and no `Bash(python3 *)` is left.
+- `version` and `description` are equal in `plugin.json` and
+  `marketplace.json` for 2 of 2 plugins.
+- `uvx pre-commit run --files <changed files>` passes for each commit.
+
+Not as planned:
+
+- Four new tests, not three (the `AGENTS.md` check is a test of its own).
+- mdformat changed two things that the plan did not name, in files that the
+  plan changes: a `---` rule in `doc-review-commands/commands/qa.md`, and the
+  list numbers in the `python-repo-init` `SKILL.md`. The frontmatter of both
+  is as before.
+- U8 was found when item 2 ran and is in Parked.
+
+Open:
+
+- **D4 is not checked.** The manual check in Claude Code (last but one line
+  of Verification) waits for ckim. If it fails, apply the fallback of D4.
+- Not run on bash 4 or later here; CI runs `bats tests/` on Ubuntu after a
+  push.
+- Push, then `claude plugin marketplace update ck-skills` (ckim).
+- The Parked rows M5 to M10, L11 to L14 and U1 to U8 wait for a separate
+  "go". `doc-review-commands/docs/QUICK-REFERENCE.md` and
+  `OPTIMIZATION-ANALYSIS.md` still describe the removed cache subcommands
+  (U1).
