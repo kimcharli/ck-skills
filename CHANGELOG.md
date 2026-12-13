@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Security
 
 - **Corrections step** in the eleven skills that have it (`config-layers`, `jtac-case-draft`, `junos-image-upgrade`, `lab-iteration`, `lab-test-plan`, `meeting-recap`, `mop-live-evidence`, `mop-note`, `mop-state-audit-rule`, `mop-window-closeout`, `rule-change`): the agent shows the user the exact text and where it goes, and waits for an OK, before it commits a correction to the skills repo or opens an issue. The text holds no hostname, address, person, customer, config line or secret. With no known skill directory the agent no longer runs `git -C ""`, which answered for the repo in use.
+- **skill-review**: the review checks that each bound command resolves (`command -v`) and does not run it. It ran every bound command with `--help` before, and a tool that ignores unknown flags would have run for real.
 
 ### Fixed
 

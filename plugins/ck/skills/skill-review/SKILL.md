@@ -47,8 +47,9 @@ Collect per skill. Run read-only commands only.
   every row is used by the skill.
 - Each listed repo still has the `### <skill>` tables the list names. A
   mismatch is a `broken binding` finding.
-- Each command in a binding answers `--help`. Never run a command that writes
-  to a device, a repo or a remote.
+- The first word of each command in a binding resolves (`command -v <word>`,
+  or the file exists for a path). Do not run a bound command, also not with
+  `--help`: a tool that ignores unknown flags runs for real.
 
 **Use**
 
@@ -88,7 +89,7 @@ One table, ranked by impact:
 Kinds: `broken binding`, `drift`, `gap`, `correction`, `trigger`, `trim`,
 `move to bindings`, `merge/retire`. Evidence cites commits, files or the
 user's answer. Label inferences as inferences. End with a line on what was not
-checked (for example: no repos searched for skill X, `--help` not available).
+checked (for example: no repos searched for skill X, a bound command not found).
 
 ## 4. Approval
 
@@ -138,6 +139,6 @@ rejected, with a comment naming the commit or the reason.
 
 - Change a skill without evidence from step 2.
 - Rename, merge or delete a skill without an explicit OK.
-- Run a write command to test a binding.
+- Run a bound command to test a binding.
 - Back-fill a repo's stale records during the review: report them as a
   finding.
