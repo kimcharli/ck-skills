@@ -2,7 +2,7 @@
 
 > **Status**: APPROVED
 > **Requires**: `specs/design.md` APPROVED
-> **Last updated**: 2026-11-03
+> **Last updated**: 2026-12-12
 
 ______________________________________________________________________
 
@@ -67,6 +67,10 @@ ______________________________________________________________________
 ### Phase 8: Tool-Neutral Install
 
 - [ ] **T24** — Installer for `~/.agents/skills/<name>/` (copy default, `--link`, per-tool symlinks, self-contained skill paths) per design Decision 4 `[deps: T16]`
+
+### Phase 9: Skill Audit Fixes
+
+- [ ] **T27** — `doc-review-commands` `analyzer.sh`: `all` changes no file, no `npm install -g`, no cache shared between repos, runs on bash 3.2; add `tests/analyzer.bats` (`specs/skill-audit-fixes-plan-2026-12-12.md` item 2) `[deps: T23]`
 
 ______________________________________________________________________
 
