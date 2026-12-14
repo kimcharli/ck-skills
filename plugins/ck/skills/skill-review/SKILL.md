@@ -43,8 +43,9 @@ Collect per skill. Run read-only commands only.
 - Frontmatter parses; `name` equals the folder name; `description` is at most
   1024 characters.
 - Every file, script and skill that the body names exists.
-- Every `<key>` has a row in each repo's `### <skill>` bindings table, and
-  every row is used by the skill.
+- Every required `<key>` (not marked `optional`) has a row in each repo's
+  `### <skill>` bindings table, and every row in the table is used by the
+  skill.
 - Each listed repo still has the `### <skill>` tables the list names. A
   mismatch is a `broken binding` finding.
 - The first word of each command in a binding resolves (`command -v <word>`,

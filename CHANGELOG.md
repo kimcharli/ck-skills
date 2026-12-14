@@ -5,6 +5,16 @@ All notable changes to doc-review-commands will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [ck 1.13.0] - 2026-12-14
+
+### Added
+
+- **lab-iteration**, **lab-test-plan**, **jtac-case-draft**: an optional `<result matrix>` binding (generated file, notes file, state-declaration file, generate command, and staleness check). `lab-iteration` declares non-commit state (including release), updates and validates the matrix without silent same-combination overwrites, revises notes, stages the state-declaration file with the matrix, and proposes a matrix in a separate commit when results span two or more combinations. `lab-test-plan` reads existing combinations and lists the matrix, notes, and state declaration under Commit sequence and Verification. `jtac-case-draft` cross-checks releases, counts, and workarounds against `<result matrix>` when bound.
+
+### Fixed
+
+- **skill-review**: static binding checks exempt keys marked `optional` instead of flagging repos that omit them as `broken binding`.
+
 ## [python-repo-init 1.2.1] - 2026-12-12
 
 ### Security

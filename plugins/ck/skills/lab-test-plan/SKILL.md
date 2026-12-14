@@ -17,7 +17,8 @@ Without bindings: plans go in `specs/<topic>-plan-<YYYY-MM-DD>.md` (or `docs/`),
 you ask the user who the owner is.
 
 Keys: `<plan file>`, `<pointer>`, `<owner>`, `<scratch>`, `<existing measurements>`,
-`<temporary state>`, `<record>`, `<deploy-match check>`, `<commits>`.
+`<temporary state>`, `<record>`, `<deploy-match check>`, `<commits>`,
+`<result matrix>` (optional).
 
 **Corrections.** Before you finish, if the user corrected your output, record it. A fact for this repo only goes in its `### lab-test-plan` bindings, as a row or a "Notes" row. A lesson for any repo goes to `<skills repo>`, the git checkout this skill came from: `git -C "$SKILL_DIR" rev-parse --show-toplevel`, where `SKILL_DIR` is the base directory announced when this skill loaded. Add one line to its `docs/lessons-learned.md` `## Skill corrections` in the form shown there and commit it (a PR if you do not own its upstream). If you do not know `SKILL_DIR`, or it is not a git checkout, open an issue labelled `skill-correction` on <https://github.com/kimcharli/ck-skills> instead. Do not run the `git -C` command with an empty path: it answers for the repo you work in. Before you commit the line or open the issue, show the user the exact text and where it goes, and wait for an OK. Do not put a hostname, an address, a person, a customer, a config line or a secret in it.
 
@@ -33,9 +34,10 @@ Sections, in this order. Leave out a section only when it has nothing to say.
    approval" until `<owner>` says "go", then the approval in their words, and which
    defaults apply. Add "No device was touched to write this plan".
 1. **Is it viable**: give the answer first (yes / no / yes with a condition). Then: does
-   the measurement exist already (`<existing measurements>`), the size of a full matrix
-   against a staged search (count × time per trigger), and the condition that can end
-   the plan early.
+   the measurement exist already (`<existing measurements>`), which combinations
+   `<result matrix>` already holds (plan what it lacks, or say why a run is repeated),
+   the size of a full matrix against a staged search (count × time per trigger), and
+   the condition that can end the plan early.
 1. **Context**: the fault or question, with an ID, and the baseline that was measured (a
    table with the date and time).
 1. **Classes / The measurement**: what one trigger gives, and how each outcome is
@@ -59,10 +61,13 @@ Sections, in this order. Leave out a section only when it has nothing to say.
    rollback during a trigger is detected.
 1. **Parked**: a table `| Item | Who | Where |`.
 1. **Commit sequence**: the commits in order. Say which commits must not hold intent,
-   template, policy or generated config changes.
+   template, policy or generated config changes. The lab-docs commit holds
+   `<result matrix>`, its notes, and any state-declaration update.
 1. **Verification**: checks that prove the plan ran as written: the baseline
    reproduced, the counts per combination, `<deploy-match check>` passes at the end,
-   and the generated config is unchanged in `git status`.
+   the generated config is unchanged in `git status`, and `<result matrix>` holds each
+   new run in the row the plan expects, with its notes revised (`lab-iteration`
+   step 5).
 
 ### 2. Commit the plan, then wait
 
@@ -97,3 +102,4 @@ file only for a new question.
   approval.
 - The Status shows the result and the deviations. `<pointer>` points to the result.
 - Every temporary state was rolled back, or the record says what was left and why.
+- `<result matrix>`, when bound, holds the runs of the plan.

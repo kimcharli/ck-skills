@@ -15,7 +15,7 @@ Read the repo's `AGENTS.md` section `## Skill bindings` → `### jtac-case-draft
 `<key>` below is a row of that table. Without bindings, ask the user where the draft
 goes and where the lab evidence is.
 
-Keys: `<draft file>`, `<lab log>`, `<raw evidence>`, `<devices>`, `<commit>`, `<owner>`.
+Keys: `<draft file>`, `<lab log>`, `<raw evidence>`, `<devices>`, `<commit>`, `<owner>`, `<result matrix>` (optional).
 
 **Corrections.** Before you finish, if the user corrected your output, record it. A fact for this repo only goes in its `### jtac-case-draft` bindings, as a row or a "Notes" row. A lesson for any repo goes to `<skills repo>`, the git checkout this skill came from: `git -C "$SKILL_DIR" rev-parse --show-toplevel`, where `SKILL_DIR` is the base directory announced when this skill loaded. Add one line to its `docs/lessons-learned.md` `## Skill corrections` in the form shown there and commit it (a PR if you do not own its upstream). If you do not know `SKILL_DIR`, or it is not a git checkout, open an issue labelled `skill-correction` on <https://github.com/kimcharli/ck-skills> instead. Do not run the `git -C` command with an empty path: it answers for the repo you work in. Before you commit the line or open the issue, show the user the exact text and where it goes, and wait for an OK. Do not put a hostname, an address, a person, a customer, a config line or a secret in it.
 
@@ -72,12 +72,16 @@ Not collected yet: <RSI, /var/log, PFE traces, ...>. The lab can run the test ag
 - Only lab data: no customer names, production addresses, credentials, or the contents
   of env files.
 - Releases come from the latest report or capture (`<devices>`), not from memory.
+- When `<result matrix>` is bound, cross-check tested releases, reproduction counts, and
+  "Workarounds tried" against it and its notes so no earlier combination is missed or
+  contradicted.
 
 ### 3. Keep it current
 
-- When a section of `<lab log>` changes a fact in the draft (the fault no longer
-  reproduces, a new release was tested, a new workaround), update the draft in the same
-  session. Put a dated bold paragraph under Status, and edit the affected sections.
+- When a section of `<lab log>` or a change in `<result matrix>` changes a fact in the
+  draft (the fault no longer reproduces, a new release was tested, a new workaround),
+  update the draft in the same session. Put a dated bold paragraph under Status, and
+  edit the affected sections.
 - Keep "How to reproduce" at the last state that reproduced, and give its date.
 - When the lab log has "Not done: the result in the case draft", do that update first.
 

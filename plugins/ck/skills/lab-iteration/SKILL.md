@@ -1,6 +1,6 @@
 ---
 name: lab-iteration
-description: Roll a rendered change out to a lab site, run a numbered test iteration, and record the result (iteration folder, dated lab-log section, design history, NEXT pointer) in one lab-docs commit. Use when asked to push/roll out to a lab, run the repo's test command, "run an iteration", test a hypothesis on the lab, or record lab results. Also for temporary experimental states that must be left "as rendered" afterwards. Needs the repo's "Skill bindings" for lab-iteration.
+description: Roll a rendered change out to a lab site, run a numbered test iteration, and record the result (iteration folder, dated lab-log section, result matrix, design history, NEXT pointer) in one lab-docs commit. Use when asked to push/roll out to a lab, run the repo's test command, "run an iteration", test a hypothesis on the lab, record lab results, or update/check the result matrix. Also for temporary experimental states that must be left "as rendered" afterwards. Needs the repo's "Skill bindings" for lab-iteration.
 ---
 
 # Lab iteration: roll out, test, record
@@ -19,7 +19,11 @@ Do not guess paths or commands.
 Keys: `<site intent>`, `<secrets>`, `<render>`, `<push>`, `<test setup>`, `<test>`,
 `<report again>`, `<scenarios>`, `<iteration folder>`, `<lab log>`, `<raw evidence>`,
 `<design history>`, `<pointer>`, `<owner>`, `<time zone>`, `<deploy-match check>`,
-`<inputs check>`, `<commit>`.
+`<inputs check>`, `<commit>`, `<result matrix>` (optional).
+
+When `<result matrix>` is bound, its row or "Notes" names the generated file, notes
+file, state-declaration file (if any), generate command, and staleness check (or says
+`<inputs check>` runs it).
 
 **Corrections.** Before you finish, if the user corrected your output, record it. A fact for this repo only goes in its `### lab-iteration` bindings, as a row or a "Notes" row. A lesson for any repo goes to `<skills repo>`, the git checkout this skill came from: `git -C "$SKILL_DIR" rev-parse --show-toplevel`, where `SKILL_DIR` is the base directory announced when this skill loaded. Add one line to its `docs/lessons-learned.md` `## Skill corrections` in the form shown there and commit it (a PR if you do not own its upstream). If you do not know `SKILL_DIR`, or it is not a git checkout, open an issue labelled `skill-correction` on <https://github.com/kimcharli/ck-skills> instead. Do not run the `git -C` command with an empty path: it answers for the repo you work in. Before you commit the line or open the issue, show the user the exact text and where it goes, and wait for an OK. Do not put a hostname, an address, a person, a customer, a config line or a secret in it.
 
@@ -95,18 +99,43 @@ Rules for the text:
 - Quote `<owner>` verbatim, typos included.
 - One fact per bullet, in simple English (`ste-procedure` style).
 
-### 5. Update the history and the pointer
+### 5. Update the result matrix, the history and the pointer
+
+- `<result matrix>`, when the repo binds one: a generated table of the same test cases
+  across the combinations that differ between runs (release, config state, topology).
+  After each run that adds a result:
+
+  1. **Declare**: before generating, declare any state that the commit of the run does
+     not show (device release, a hand line, a temporary change that rolled back) in the
+     state-declaration file, citing the `<lab log>` section.
+  1. **Generate and validate**: run the generate command and read the diff. Check that
+     each new run lands in the expected row and never silently overwrites an earlier run
+     of the same combination (keep post-trigger transient runs and steady-state runs in
+     separate columns/scenarios, or mark superseded runs explicitly). Write any new row
+     or changed cell in the `<lab log>` section (step 4).
+  1. **Revise and check**: read the hand-written notes against the table (the limits,
+     what was not run, results measured outside the test tool; a result measured another
+     way gets a row in the notes), set their "as of" line to the last run, and run the
+     staleness check. Do not edit the generated part by hand.
+
+- No `<result matrix>`, and the same test cases now have results in two or more
+  combinations: say so in the final message and propose one. On `<owner>`'s OK, build
+  the generator, generated file, notes file with an "as of" line, staleness check (with
+  a self-check test), and binding row in a separate code/chore commit—never inside the
+  iteration commit.
 
 - `<design history>`: one row per iteration. Update the "what the tests show" parts when
   a result is new, and update its "as of" line. If the history is several iterations
   behind, tell the user rather than back-filling it unasked.
+
 - `<pointer>`: the state of the site now (as rendered or not), the last iteration and
   its counts, and what is open or waits for `<owner>`.
 
 ### 6. Commit
 
 `git add` explicit paths only: each iteration folder, `<lab log>`, `<design history>`,
-`<pointer>`. Never `<raw evidence>` or `<secrets>`.
+`<pointer>`, and `<result matrix>` with its notes and state-declaration file. Never
+`<raw evidence>` or `<secrets>`.
 
 Use the message form of `<commit>`: the subject ends with `(iterations N, M)`. The body
 holds `<owner>`'s ask verbatim, the key results as bullets, and "state left as rendered".
@@ -117,5 +146,7 @@ template, policy or generated config changes; those belong to `rule-change`.
 
 - The site is as rendered, or the log and `<pointer>` say what is not and why.
 - Each iteration folder is committed with a log section that cites it.
+- `<result matrix>`, when bound, holds each new run, and its notes are as of the last
+  run.
 - The final message gives: the iteration numbers and counts, the result in one line, and
   what was not tested.
